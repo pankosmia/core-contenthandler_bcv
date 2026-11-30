@@ -60,12 +60,15 @@ export async function getFirstChapterBCVNotes(
 
     if (firstCol.length > 0) {
       const { chapter, verse } = firstCol[0]; // get the first valid chapter:verse
-      postEmpty(
+      await postEmpty(
         `/api/navigation/bcv/${bookCode}/${chapter}/${verse}`,
         debugRefCurr,
       );
+      return `${chapter}:${verse}`;
     } else {
-      return postEmpty(`/api/navigation/bcv/${bookCode}/0/0`, debugRefCurr);
+      await postEmpty(`/api/navigation/bcv/${bookCode}/0/0`, debugRefCurr);
+      return null;
     }
   }
+  return null;
 }

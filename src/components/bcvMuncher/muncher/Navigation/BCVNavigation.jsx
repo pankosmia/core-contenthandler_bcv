@@ -43,6 +43,7 @@ export default function BCVNavigation({
         i18nRef={i18nRef}
         currentProjectRef={currentProjectRef}
         debugRef={debugRef}
+        setCurrentReference={setCurrentReference}
       />
       <NavigationRef
         ingredient={ingredient}

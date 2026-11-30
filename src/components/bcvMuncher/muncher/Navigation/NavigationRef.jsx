@@ -100,6 +100,7 @@ export default function NavigationRef({
     setCurrentReference(reference);
     closeAll();
   };
+
   const handleAddReference = () => {
     setAddReferenceOpen(true);
     closeAll();
