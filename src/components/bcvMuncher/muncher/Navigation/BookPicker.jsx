@@ -3,7 +3,13 @@ import { Box, MenuItem, TextField } from "@mui/material";
 import { getJson } from "pankosmia-lib/http";
 import { doI18n } from "pankosmia-lib/i18n";
 import { getFirstChapterBCVNotes } from "../utils/findFirstChapter";
-function BookPicker({ bcvRef, debugRef, i18nRef, currentProjectRef }) {
+function BookPicker({
+  bcvRef,
+  debugRef,
+  i18nRef,
+  currentProjectRef,
+  setCurrentReference,
+}) {
   const [contentBooks, setContentBooks] = useState([]);
   const [currentBook, setCurrentBook] = useState(bcvRef.current.bookCode);
 
@@ -25,13 +31,19 @@ function BookPicker({ bcvRef, debugRef, i18nRef, currentProjectRef }) {
 
   useEffect(() => {
     if (currentBook && bcvRef.current.bookCode !== currentBook) {
-      getFirstChapterBCVNotes(
-        currentProjectRef.current,
-        debugRef.current,
-        currentBook,
-      );
+      const navigateToFirstReference = async () => {
+        const firstReference = await getFirstChapterBCVNotes(
+          currentProjectRef.current,
+          debugRef.current,
+          currentBook,
+        );
+        if (firstReference) {
+          setCurrentReference(firstReference);
+        }
+      };
+      navigateToFirstReference();
     }
-  }, [currentBook]);
+  }, [currentBook, bcvRef, currentProjectRef, debugRef, setCurrentReference]);
 
   return (
     <>
