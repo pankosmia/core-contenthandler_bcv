@@ -86,7 +86,9 @@ function TsvExport() {
   const handleClose = () => {
     setOpen(false);
     setSelectedBooks([]);
-    window.location = document.referrer;
+    setTimeout(() => {
+      window.location = document.referrer;
+    }, 300);
   };
   const handleExport = async () => {
     if (selectedBooks.length === 0) {
@@ -101,6 +103,7 @@ function TsvExport() {
     for (const bookCode of selectedBooks) {
       await tsvExportOneBook(bookCode);
     }
+    handleClose();
   };
 
   useEffect(() => {
