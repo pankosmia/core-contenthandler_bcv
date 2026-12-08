@@ -28,7 +28,6 @@ function TsvExport() {
   const [bookNames, setBookNames] = useState([]);
   const [repoPath, setRepoPath] = useState([]);
   const [open, setOpen] = useState(true);
-  const [returnTypePage, setReturnTypePage] = useState(null);
   const [documentName, setDocumentName] = useState("");
   const confirmationRef = useRef(null);
 
@@ -37,9 +36,8 @@ function TsvExport() {
     const query = hash.includes("?") ? hash.split("?")[1] : "";
     const params = new URLSearchParams(query);
     const path = params.get("repoPath");
-    const returnType = params.get("returnTypePage");
     setRepoPath(path);
-    setReturnTypePage(returnType);
+
     const summariesResponse = await getJson(
       `/api/burrito/metadata/summary/${path}`,
       debugContext.current,
@@ -88,10 +86,7 @@ function TsvExport() {
   const handleClose = () => {
     setOpen(false);
     setSelectedBooks([]);
-    if (returnTypePage === "dashboard") {
-      return (window.location.href = "/clients/main");
-    }
-    return (window.location.href = "/clients/content");
+    window.location = document.referrer;
   };
   const handleExport = async () => {
     if (selectedBooks.length === 0) {
