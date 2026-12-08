@@ -95,8 +95,8 @@ export default function NewBcvBook() {
   const handleClose = async () => {
     setOpen(false);
     setTimeout(() => {
-      window.location.href = "/clients/content";
-    });
+      window.location = document.referrer;
+    }, 300);
   };
 
   const handleCreate = async () => {

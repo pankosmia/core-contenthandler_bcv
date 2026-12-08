@@ -87,11 +87,9 @@ export default function TsvImport() {
     setFilePicked(null);
     setLocalTsvContent(null);
     setTsvImportAnchorEl(false);
-    if (returnType === "dashboard") {
-      window.location.href = "/clients/main";
-    } else {
-      window.location.href = "/clients/content";
-    }
+    setTimeout(() => {
+      window.location = document.referrer;
+    }, 300);
   };
 
   const handleFilePicked = (file) => {
